@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="电动力学 10 天复习站：公式、题眼、例题与计划。">
+  <meta name="theme-color" content="#167d7f">
+  <title>电动力学 · 10天复习站</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#/today" aria-label="回到今日">
+        <span class="brand-mark">E</span>
+        <span class="brand-text"><strong>电动力学</strong><small>10 天复习站</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#/today" data-route="today">今日</a>
+        <a href="#/chapters" data-route="chapters">章节</a>
+        <a href="#/formulas" data-route="formulas">公式库</a>
+        <a href="#/cards" data-route="cards">背诵</a>
+        <a href="#/examples" data-route="examples">例题</a>
+        <a href="#/plan" data-route="plan">计划</a>
+      </nav>
+      <div class="top-meta" id="countdown" aria-live="polite"></div>
+    </header>
+
+    <main id="app" class="main" tabindex="-1"></main>
+
+    <footer class="footer">
+      <p>电动力学 · 10天复习站 <span class="dot">·</span> 目标 75 分 <span class="dot">·</span> 公式是种子，题眼是开关</p>
+      <p class="footer-small">按郭硕鸿《电动力学》第3版作业范围整理；第7章不纳入。内容为学习笔记，不含教材原文。</p>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p style="max-width:680px;margin:2rem auto;padding:1rem;background:#fff;border-radius:12px">
+      这个复习站需要 JavaScript 才能显示公式卡片和例题。请允许 JavaScript 后刷新。
+    </p>
+  </noscript>
+  <script src="data/content.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
