@@ -277,7 +277,7 @@
           '<div class="section-kicker">怎么用这个站</div>' +
           '<h2>四步，不要从头看</h2>' +
           '<ol class="steps">' +
-            '<li><strong>先看范围：</strong>首页考纲 + 章节页的“考什么”。范围外默认隐藏，不要补。</li>' +
+            '<li><strong>先看范围：</strong>首页考纲 + 章节页的“考什么”。范围外的内容没有放进站内，不要补。</li>' +
             '<li><strong>再做公式卡：</strong>看题眼 → 自己在纸上写 → 翻面核对 → 点“我会了”。</li>' +
             '<li><strong>用例题检验：</strong>只看题目和“第一笔”，遮住步骤自己做；卡住再展开。</li>' +
             '<li><strong>回到计划：</strong>做完打勾；错题在四行本记“错因/下次第一笔”。</li>' +
@@ -371,7 +371,7 @@
   function formulaListHtml() {
     const list = formulaFiltered();
     if (!list.length) {
-      return '<div class="empty"><strong>没有匹配的公式</strong>换个关键词，或打开“显示范围外”。</div>';
+      return '<div class="empty"><strong>没有匹配的公式</strong>换个关键词，或把章节筛选切回“全部”。</div>';
     }
     return list.map(formulaCard).join('');
   }
@@ -418,7 +418,6 @@
     '<div class="toolbar">' +
       '<div class="toolbar-row">' +
         '<label class="search"><span aria-hidden="true">⌕</span><input id="formulaSearch" type="search" value="' + esc(state.formula.q) + '" placeholder="搜公式、题眼、易错点…" autocomplete="off"></label>' +
-        '<label class="check"><input id="includeOutFormulas" type="checkbox"' + (state.formula.includeOut ? ' checked' : '') + '> 显示范围外</label>' +
       '</div>' +
       '<div class="toolbar-row">' +
         '<div class="chips" id="formulaChapters">' +
@@ -444,13 +443,6 @@
     if (search) {
       search.addEventListener('input', (e) => {
         state.formula.q = e.target.value;
-        renderFormulaList();
-      });
-    }
-    const includeOut = document.getElementById('includeOutFormulas');
-    if (includeOut) {
-      includeOut.addEventListener('change', (e) => {
-        state.formula.includeOut = e.target.checked;
         renderFormulaList();
       });
     }
@@ -526,7 +518,7 @@
 
   function exampleListHtml() {
     const list = exampleFiltered();
-    if (!list.length) return '<div class="empty"><strong>没有匹配的例题</strong>换个关键词，或打开“显示范围外”。</div>';
+    if (!list.length) return '<div class="empty"><strong>没有匹配的例题</strong>换个关键词，或把章节筛选切回“全部”。</div>';
     return list.map(exampleCard).join('');
   }
 
@@ -566,7 +558,6 @@
     '<div class="toolbar">' +
       '<div class="toolbar-row">' +
         '<label class="search"><span aria-hidden="true">⌕</span><input id="exampleSearch" type="search" value="' + esc(state.example.q) + '" placeholder="搜题目、题眼、答案…" autocomplete="off"></label>' +
-        '<label class="check"><input id="includeOutExamples" type="checkbox"' + (state.example.includeOut ? ' checked' : '') + '> 显示范围外</label>' +
       '</div>' +
       '<div class="toolbar-row">' +
         '<div class="chips" id="exampleChapters">' +
@@ -584,13 +575,6 @@
     if (search) {
       search.addEventListener('input', (e) => {
         state.example.q = e.target.value;
-        renderExampleList();
-      });
-    }
-    const includeOut = document.getElementById('includeOutExamples');
-    if (includeOut) {
-      includeOut.addEventListener('change', (e) => {
-        state.example.includeOut = e.target.checked;
         renderExampleList();
       });
     }
@@ -620,7 +604,7 @@
   function cardsView() {
     const deck = currentDeck();
     if (!deck.length) {
-      return '<div class="empty"><strong>没有可背诵的公式</strong>打开“包含范围外”，或回到公式库。</div>';
+      return '<div class="empty"><strong>没有可背诵的公式</strong>回到公式库确认筛选条件。</div>';
     }
     if (state.card.idx >= deck.length) state.card.idx = 0;
     if (state.card.idx < 0) state.card.idx = deck.length - 1;
@@ -638,7 +622,6 @@
       '<div class="toolbar">' +
         '<div class="toolbar-row">' +
           '<div class="flash-top" style="margin:0"><span class="badge">考纲内 ' + fs.known + '/' + fs.total + '</span><span class="badge">当前 ' + (f.scope ? '考纲内' : '范围外') + '</span></div>' +
-          '<label class="check"><input id="cardIncludeOut" type="checkbox"' + (state.card.includeOut ? ' checked' : '') + '> 包含范围外</label>' +
         '</div>' +
       '</div>' +
       '<div class="flash-meta"><span>' + (chapter ? '第' + chapter.id + '章 · ' + esc(chapter.short) : '') + '</span><span class="flash-card-num">' + (state.card.idx + 1) + ' / ' + deck.length + '</span></div>' +
@@ -679,15 +662,6 @@
   }
 
   function bindCardControls() {
-    const includeOut = document.getElementById('cardIncludeOut');
-    if (includeOut) {
-      includeOut.addEventListener('change', (e) => {
-        state.card.includeOut = e.target.checked;
-        state.card.idx = 0;
-        state.card.back = false;
-        render({ scroll: false });
-      });
-    }
     const wrap = document.querySelector('.flash-wrap');
     if (!wrap) return;
     wrap.addEventListener('click', (e) => {
@@ -725,7 +699,7 @@
           }
         }
         if (found === -1) {
-          toast('这一组都标记已掌握了，换范围外或去公式库看未掌握');
+          toast('这一组都标记已掌握了，去公式库看看未掌握');
         } else {
           state.card.idx = found;
           state.card.back = false;

@@ -434,42 +434,6 @@ window.REVIEW_DATA = {
       "scope": true
     },
     {
-      "id": "2-10",
-      "ch": 2,
-      "p": 2,
-      "title": "电多极展开",
-      "formula": "φ ≈ (1/4πε₀)[Q/r + p·r/r³ + …]\np = ∫ρr dV = Σq_i r_i",
-      "trigger": "远区、中性体系、求偶极矩",
-      "derive": "1/|r−r′| 的小 r′/r 展开。",
-      "pitfall": "带电体系的 p 与原点有关；中性体系才只看 p。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "2-11",
-      "ch": 2,
-      "p": 1,
-      "title": "偶极子在外场中的能量/力矩",
-      "formula": "W = −p·E，  τ = p×E",
-      "trigger": "外场中偶极子、受力/力矩",
-      "derive": "偶极近似；W 是相互作用能。",
-      "pitfall": "符号与参考点；均匀场中净力为 0。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "2-12",
-      "ch": 2,
-      "p": 1,
-      "title": "Green 函数（了解）",
-      "formula": "G = 1/(4π|r−r′|) − 1/(4π|r′−r′_image|)\nφ = (1/ε₀)∫ρG dV + 边值项",
-      "trigger": "Green 函数法、边值问题",
-      "derive": "点源 + 满足齐次边界的修正项。",
-      "pitfall": "低频；先会概念，不要求推一般理论。",
-      "example": null,
-      "scope": false
-    },
-    {
       "id": "2-13",
       "ch": 2,
       "p": 2,
@@ -542,18 +506,6 @@ window.REVIEW_DATA = {
       "scope": true
     },
     {
-      "id": "3-06",
-      "ch": 3,
-      "p": 2,
-      "title": "磁偶极场",
-      "formula": "B = μ₀/(4π)[3(m·r)r/r⁵ − m/r³]\nφ_m = m·r/(4πr³)",
-      "trigger": "远区、磁偶极、电流环",
-      "derive": "磁偶极近似；m=I S。",
-      "pitfall": "轴线上/赤道面方向；与电偶极场形式类比。",
-      "example": null,
-      "scope": false
-    },
-    {
       "id": "3-07",
       "ch": 3,
       "p": 2,
@@ -564,30 +516,6 @@ window.REVIEW_DATA = {
       "pitfall": "积分全空间；有介质换 μ。",
       "example": null,
       "scope": true
-    },
-    {
-      "id": "3-08",
-      "ch": 3,
-      "p": 1,
-      "title": "A–B 效应",
-      "formula": "相位差 = qΦ/ℏ，  Φ = ∮A·dl",
-      "trigger": "矢势的量子效应、磁通",
-      "derive": "波函数相位沿路径积累。",
-      "pitfall": "低频考点；知道 A 的物理效应。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "3-09",
-      "ch": 3,
-      "p": 1,
-      "title": "超导 London 方程（了解）",
-      "formula": "j_s = −(1/(μ₀λ_L²))A\nλ_L = √(m/(μ₀nq²))",
-      "trigger": "超导、磁场穿透",
-      "derive": "London 局域理论；B 在超导内按指数衰减。",
-      "pitfall": "低频；不要求推。",
-      "example": null,
-      "scope": false
     },
     {
       "id": "4-01",
@@ -782,18 +710,6 @@ window.REVIEW_DATA = {
       "scope": true
     },
     {
-      "id": "4-17",
-      "ch": 4,
-      "p": 1,
-      "title": "等离子体频率",
-      "formula": "ω_p² = ne²/(ε₀m)\nk² = (ω²−ω_p²)/c²",
-      "trigger": "等离子体、截止、色散",
-      "derive": "电子集体振荡；介电函数。",
-      "pitfall": "ω<ω_p 不能传播；低频反射。",
-      "example": null,
-      "scope": false
-    },
-    {
       "id": "4-18",
       "ch": 4,
       "p": 2,
@@ -840,102 +756,6 @@ window.REVIEW_DATA = {
       "pitfall": "A 仍满足波动方程但带梯度项；不要写成齐次。",
       "example": "ex-5-1",
       "scope": true
-    },
-    {
-      "id": "5-04",
-      "ch": 5,
-      "p": 3,
-      "title": "推迟势",
-      "formula": "φ = 1/(4πε₀)∫ρ(r′,t−R/c)/R dV′\nA = μ₀/(4π)∫J(r′,t−R/c)/R dV′",
-      "trigger": "时变源、求辐射场、推迟效应",
-      "derive": "Lorenz 规范下 d’Alembert 的 Green 函数解。",
-      "pitfall": "时间是 t−R/c；R 是源点到场点。",
-      "example": "ex-5-2",
-      "scope": false
-    },
-    {
-      "id": "5-05",
-      "ch": 5,
-      "p": 2,
-      "title": "谐变场的矢势",
-      "formula": "A = μ₀/(4π) e^{ikr}/r ∫J(r′)e^{−ik n·r′}dV′",
-      "trigger": "频率 ω、远区展开、天线",
-      "derive": "推迟势代入 J~e^{−iωt}；k=ω/c。",
-      "pitfall": "远场近似 R≈r−n·r′；不要漏 e^{ikr}/r。",
-      "example": "ex-5-2",
-      "scope": false
-    },
-    {
-      "id": "5-06",
-      "ch": 5,
-      "p": 3,
-      "title": "电偶极矩与偶极矢势",
-      "formula": "p = ∫ρr dV = Σq_i r_i\nA = μ₀e^{ikr}/(4πr) ∫J dV′ = −iωμ₀p e^{ikr}/(4πr)",
-      "trigger": "电偶极、短天线、求 p",
-      "derive": "∫J dV′=−iωp（连续性）。",
-      "pitfall": "p 是矢量；e^{−iωt} 约定下 −iω。",
-      "example": "ex-5-2",
-      "scope": false
-    },
-    {
-      "id": "5-07",
-      "ch": 5,
-      "p": 2,
-      "title": "偶极远区场",
-      "formula": "E ∝ [n×(n×p)] e^{ikr}/r\nB = (1/c) n×E",
-      "trigger": "远区、偶极辐射场",
-      "derive": "A 的横向部分；E=iωA_transverse。",
-      "pitfall": "E 横向、∝sinθ；方向不要与 r 混。",
-      "example": "ex-5-2",
-      "scope": false
-    },
-    {
-      "id": "5-08",
-      "ch": 5,
-      "p": 3,
-      "title": "电偶极辐射功率",
-      "formula": "⟨S⟩ = μ₀ω⁴p₀²/(32π²cr²) sin²θ e_r\nP = μ₀ω⁴p₀²/(12πc)",
-      "trigger": "总辐射功率、角分布",
-      "derive": "对球面积分；∫sin²θdΩ=8π/3。",
-      "pitfall": "p₀ 是振幅；P∝ω⁴；θ 从偶极轴量。",
-      "example": "ex-5-2",
-      "scope": false
-    },
-    {
-      "id": "5-09",
-      "ch": 5,
-      "p": 2,
-      "title": "辐射压",
-      "formula": "吸收：p_rad = I/c\n完全反射：p_rad = 2I/c",
-      "trigger": "光压、辐射压、吸收/反射面",
-      "derive": "动量流密度=能流/c；反射动量变号。",
-      "pitfall": "斜入射乘 cos²；吸收面不是 2I/c。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "5-10",
-      "ch": 5,
-      "p": 1,
-      "title": "磁偶极/电四极（了解）",
-      "formula": "P_m = μ₀ω⁴m₀²/(12πc³)",
-      "trigger": "磁偶极辐射、四极辐射",
-      "derive": "与电偶极类比；量级低 (ka)²。",
-      "pitfall": "低频；先判断电偶极是否为零。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "5-11",
-      "ch": 5,
-      "p": 2,
-      "title": "近区/远区",
-      "formula": "近区 r≪λ：准静态\n远区 r≫λ：辐射场 ∝1/r",
-      "trigger": "区域判断、近似",
-      "derive": "kr≪1 / kr≫1。",
-      "pitfall": "感应区 r~λ；场强标度不同。",
-      "example": null,
-      "scope": false
     },
     {
       "id": "6-01",
@@ -996,102 +816,6 @@ window.REVIEW_DATA = {
       "pitfall": "同时性依赖参考系；因果顺序不倒。",
       "example": null,
       "scope": true
-    },
-    {
-      "id": "6-06",
-      "ch": 6,
-      "p": 3,
-      "title": "四维速度/动量",
-      "formula": "u^μ = γ(c, v)\np^μ = (E/c, p) = γm(c, v)",
-      "trigger": "四维矢量、相对论动量",
-      "derive": "τ 为固有时间；四维速度。",
-      "pitfall": "m 是静止质量；p 不是 mv。",
-      "example": "ex-6-2",
-      "scope": false
-    },
-    {
-      "id": "6-07",
-      "ch": 6,
-      "p": 3,
-      "title": "能量-动量关系",
-      "formula": "E = γmc²\np = γmv\nE² = p²c² + m²c⁴\nE_k = (γ−1)mc²",
-      "trigger": "相对论能量、动量、碰撞",
-      "derive": "四维动量不变量。",
-      "pitfall": "光子 m=0、E=pc；有质量粒子 p≠E/c。",
-      "example": "ex-6-2",
-      "scope": false
-    },
-    {
-      "id": "6-08",
-      "ch": 6,
-      "p": 2,
-      "title": "Doppler 与光行差",
-      "formula": "ω′ = γω(1−βcosθ)\ncosθ′ = (cosθ−β)/(1−βcosθ)",
-      "trigger": "光频移、方向变换",
-      "derive": "四维波矢变换。",
-      "pitfall": "先确定 observer 相对 source 的方向；符号。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "6-09",
-      "ch": 6,
-      "p": 2,
-      "title": "场变换",
-      "formula": "E′_∥ = E_∥，  B′_∥ = B_∥\nE′_⊥ = γ(E + v×B)_⊥\nB′_⊥ = γ(B − v×E/c²)_⊥",
-      "trigger": "不同参考系中的 E/B",
-      "derive": "场张量变换。",
-      "pitfall": "平行不变、横向乘 γ；v 方向。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "6-10",
-      "ch": 6,
-      "p": 2,
-      "title": "场不变量",
-      "formula": "E·B，  E² − c²B²",
-      "trigger": "判断场类型、参考系变换",
-      "derive": "场张量不变量。",
-      "pitfall": "c² 别漏；不是 E²+B²。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "6-11",
-      "ch": 6,
-      "p": 1,
-      "title": "相对论动力学",
-      "formula": "F = dp/dt\ndE/dt = F·v",
-      "trigger": "力、加速度、能量变化",
-      "derive": "四维力；平行/垂直方向加速度不同。",
-      "pitfall": "F=ma 不成立；平行/垂直 γ 幂不同。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "6-12",
-      "ch": 6,
-      "p": 1,
-      "title": "四维电流/势",
-      "formula": "j^μ = (cρ, J)\nA^μ = (φ/c, A)",
-      "trigger": "相对论协变、四维形式",
-      "derive": "连续性 → 四维散度；Lorenz 规范。",
-      "pitfall": "低频；知道四维形式。",
-      "example": null,
-      "scope": false
-    },
-    {
-      "id": "6-13",
-      "ch": 6,
-      "p": 2,
-      "title": "不变质量",
-      "formula": "(Σp^μ)² = M²c²",
-      "trigger": "碰撞、衰变、阈值",
-      "derive": "四维动量守恒 + 不变量。",
-      "pitfall": "静止质量可以不守恒；先算总四维动量。",
-      "example": "ex-6-2",
-      "scope": false
     }
   ],
   "examples": [
@@ -1352,23 +1076,6 @@ window.REVIEW_DATA = {
       "scope": true
     },
     {
-      "id": "ex-5-2",
-      "ch": 5,
-      "title": "电偶极辐射的功率与角分布",
-      "problem": "p(t)=p₀cosωt e_z。求总辐射功率 P、θ=30°与90°的能流比；频率翻倍 P 变几倍？",
-      "trigger": "看到“电偶极 + 总功率/角分布”",
-      "first": "先写 P=μ₀ω⁴p₀²/(12πc)，角分布 ∝sin²θ。",
-      "steps": [
-        "总功率 P=μ₀ω⁴p₀²/(12πc)。",
-        "dP/dΩ∝sin²θ；θ 从偶极轴 z 量。",
-        "比值 S(30°)/S(90°)=sin²30°/sin²90°=1/4。",
-        "P∝ω⁴；频率 2ω → 16 倍。"
-      ],
-      "answer": "P=μ₀ω⁴p₀²/(12πc)；比 1/4；16 倍。",
-      "pitfall": "p₀ 是振幅；P 的 c 别丢；θ 不是与赤道面夹角。",
-      "scope": false
-    },
-    {
       "id": "ex-6-1",
       "ch": 6,
       "title": "速度合成与钟慢",
@@ -1383,23 +1090,6 @@ window.REVIEW_DATA = {
       "answer": "0.946c，沿 +x；不会超 c。",
       "pitfall": "同向相加仍用相对论分母；别直接 1.4c。",
       "scope": true
-    },
-    {
-      "id": "ex-6-2",
-      "ch": 6,
-      "title": "对撞粘在一起的复合粒子",
-      "problem": "两个静止质量 m 的粒子以 0.6c 相向对撞并粘在一起。求复合粒子静止质量。",
-      "trigger": "看到“对撞/粘在一起/求静止质量”",
-      "first": "用四维动量守恒；先算总能量和总动量。",
-      "steps": [
-        "每个 γ=1/√(1−0.6²)=1.25；总能量 E=2γmc²=2.5mc²。",
-        "相向对撞总动量 p=0。",
-        "碰后静止：Mc²=E=2.5mc² → M=2.5m。",
-        "静止质量增加，动能转化为静能；质量不守恒但四维动量守恒。"
-      ],
-      "answer": "M=2.5m。",
-      "pitfall": "不是 2m；动能变成了静止质量。",
-      "scope": false
     }
   ],
   "plan": [
